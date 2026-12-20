@@ -1,0 +1,35 @@
+@startuml sequencia_uc04
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam sequenceMessageAlign center
+title Sequência - UC04 Reservar livro
+actor Membro as U
+participant ":Main" as M
+participant ":Biblioteca" as Bib
+participant "livro:Livro" as L
+participant "fila:Queue<Reserva>" as Q
+participant "r:Reserva" as Rv
+
+U -> M : informa matrícula e ISBN
+M -> Bib : reservarLivro(matricula, isbn, hoje)
+Bib -> Bib : buscarMembro(matricula)
+Bib -> Bib : buscarLivro(isbn)
+Bib -> L : getTotalExemplares()
+L --> Bib : total
+alt livro sem exemplares
+  Bib --> M : «throws» ReservaNaoPermitidaException
+end
+Bib -> L : temExemplarDisponivel()
+L --> Bib : boolean
+alt há exemplar disponível (RN04)
+  Bib --> M : «throws» ReservaNaoPermitidaException
+end
+Bib -> Bib : possuiReserva(livro, membro)
+alt reserva duplicada (S3)
+  Bib --> M : «throws» ReservaDuplicadaException
+end
+Bib -> Rv ** : «create» Reserva(livro, membro, hoje)
+Bib -> Q : add(reserva)
+Bib --> M : reserva
+M --> U : confirma reserva e posição na fila
+@enduml

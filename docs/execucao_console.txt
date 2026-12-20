@@ -1,0 +1,149 @@
+
+==================================
+ SISTEMA DE BIBLIOTECA UNIVERSITARIA
+==================================
+1 - Consultar acervo
+2 - Realizar emprestimo
+3 - Registrar devolucao
+4 - Reservar livro
+5 - Cadastrar livro
+6 - Cadastrar exemplar
+7 - Cadastrar membro
+8 - Listar emprestimos ativos
+0 - Sair
+Escolha uma opcao: Titulo, autor ou ISBN (vazio lista tudo): - Clean Code - Robert C. Martin (ISBN 9780132350884) | disponiveis: 2 de 2
+
+==================================
+ SISTEMA DE BIBLIOTECA UNIVERSITARIA
+==================================
+1 - Consultar acervo
+2 - Realizar emprestimo
+3 - Registrar devolucao
+4 - Reservar livro
+5 - Cadastrar livro
+6 - Cadastrar exemplar
+7 - Cadastrar membro
+8 - Listar emprestimos ativos
+0 - Sair
+Escolha uma opcao: --- EMPRESTIMO ---
+Matricula do membro: Codigo de patrimonio do exemplar: Emprestimo registrado para Ana Souza.
+Devolver ate: 02/01/2027
+
+==================================
+ SISTEMA DE BIBLIOTECA UNIVERSITARIA
+==================================
+1 - Consultar acervo
+2 - Realizar emprestimo
+3 - Registrar devolucao
+4 - Reservar livro
+5 - Cadastrar livro
+6 - Cadastrar exemplar
+7 - Cadastrar membro
+8 - Listar emprestimos ativos
+0 - Sair
+Escolha uma opcao: --- EMPRESTIMO ---
+Matricula do membro: Codigo de patrimonio do exemplar: Operacao nao realizada: O exemplar PAT-001 ja esta emprestado. Considere reservar o livro.
+
+==================================
+ SISTEMA DE BIBLIOTECA UNIVERSITARIA
+==================================
+1 - Consultar acervo
+2 - Realizar emprestimo
+3 - Registrar devolucao
+4 - Reservar livro
+5 - Cadastrar livro
+6 - Cadastrar exemplar
+7 - Cadastrar membro
+8 - Listar emprestimos ativos
+0 - Sair
+Escolha uma opcao: --- EMPRESTIMO ---
+Matricula do membro: Codigo de patrimonio do exemplar: Operacao nao realizada: Membro com matricula X999 nao encontrado.
+
+==================================
+ SISTEMA DE BIBLIOTECA UNIVERSITARIA
+==================================
+1 - Consultar acervo
+2 - Realizar emprestimo
+3 - Registrar devolucao
+4 - Reservar livro
+5 - Cadastrar livro
+6 - Cadastrar exemplar
+7 - Cadastrar membro
+8 - Listar emprestimos ativos
+0 - Sair
+Escolha uma opcao: --- RESERVA ---
+Matricula do membro: ISBN do livro: Operacao nao realizada: Ha exemplar disponivel; solicite o emprestimo.
+
+==================================
+ SISTEMA DE BIBLIOTECA UNIVERSITARIA
+==================================
+1 - Consultar acervo
+2 - Realizar emprestimo
+3 - Registrar devolucao
+4 - Reservar livro
+5 - Cadastrar livro
+6 - Cadastrar exemplar
+7 - Cadastrar membro
+8 - Listar emprestimos ativos
+0 - Sair
+Escolha uma opcao: Entrada invalida. Digite um numero inteiro.
+Escolha uma opcao: Opcao invalida. Escolha um numero do menu.
+
+==================================
+ SISTEMA DE BIBLIOTECA UNIVERSITARIA
+==================================
+1 - Consultar acervo
+2 - Realizar emprestimo
+3 - Registrar devolucao
+4 - Reservar livro
+5 - Cadastrar livro
+6 - Cadastrar exemplar
+7 - Cadastrar membro
+8 - Listar emprestimos ativos
+0 - Sair
+Escolha uma opcao: --- DEVOLUCAO ---
+Codigo de patrimonio do exemplar: Data da devolucao (dd/MM/aaaa, vazio = hoje): Devolucao dentro do prazo. Sem multa.
+
+==================================
+ SISTEMA DE BIBLIOTECA UNIVERSITARIA
+==================================
+1 - Consultar acervo
+2 - Realizar emprestimo
+3 - Registrar devolucao
+4 - Reservar livro
+5 - Cadastrar livro
+6 - Cadastrar exemplar
+7 - Cadastrar membro
+8 - Listar emprestimos ativos
+0 - Sair
+Escolha uma opcao: --- DEVOLUCAO ---
+Codigo de patrimonio do exemplar: Data da devolucao (dd/MM/aaaa, vazio = hoje): Operacao nao realizada: Nao ha emprestimo ativo para o patrimonio PAT-001.
+
+==================================
+ SISTEMA DE BIBLIOTECA UNIVERSITARIA
+==================================
+1 - Consultar acervo
+2 - Realizar emprestimo
+3 - Registrar devolucao
+4 - Reservar livro
+5 - Cadastrar livro
+6 - Cadastrar exemplar
+7 - Cadastrar membro
+8 - Listar emprestimos ativos
+0 - Sair
+Escolha uma opcao: Nome: Matricula: Tipo: 1-Aluno 2-Professor 3-Funcionario
+Tipo: Operacao nao realizada: Ja existe membro com a matricula A001.
+
+==================================
+ SISTEMA DE BIBLIOTECA UNIVERSITARIA
+==================================
+1 - Consultar acervo
+2 - Realizar emprestimo
+3 - Registrar devolucao
+4 - Reservar livro
+5 - Cadastrar livro
+6 - Cadastrar exemplar
+7 - Cadastrar membro
+8 - Listar emprestimos ativos
+0 - Sair
+Escolha uma opcao: Encerrando o sistema.

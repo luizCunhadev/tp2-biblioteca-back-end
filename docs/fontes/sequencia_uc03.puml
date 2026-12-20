@@ -1,0 +1,39 @@
+@startuml sequencia_uc03
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam sequenceMessageAlign center
+title Sequência - UC03 Registrar devolução e multa
+actor Bibliotecário as B
+participant ":Main" as M
+participant ":Biblioteca" as Bib
+participant "e:Emprestimo" as E
+participant "RegrasBiblioteca" as R
+participant "exemplar:Exemplar" as Ex
+participant ":ResultadoDevolucao" as Res
+
+B -> M : informa patrimônio e data
+M -> Bib : registrarDevolucao(patrimonio, data)
+Bib -> Bib : localizarEmprestimoAtivo(patrimonio)
+alt sem empréstimo ativo
+  Bib --> M : «throws» EmprestimoNaoEncontradoException
+end
+alt data anterior à retirada
+  Bib --> M : «throws» DadosInvalidosException
+end
+Bib -> E : diasDeAtraso(data)
+E -> R : calcularDiasDeAtraso(dataPrevista, data)
+R --> E : dias
+E --> Bib : dias
+Bib -> R : calcularMulta(dias)
+R --> Bib : multa
+Bib -> E : encerrar(data, multa)
+Bib -> Ex : marcarDisponivel()
+Bib -> Bib : proximaReserva(livro)
+Bib -> Res ** : «create» ResultadoDevolucao(e, dias, multa, proxima)
+Bib --> M : resultado
+alt dias > 0
+  M --> B : exibe dias de atraso e multa
+else sem atraso
+  M --> B : "Devolução dentro do prazo"
+end
+@enduml

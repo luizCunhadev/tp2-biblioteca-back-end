@@ -1,0 +1,25 @@
+digraph G {
+rankdir=TB; nodesep=1.1; ranksep=1.1; pad=0.4; fontname="Helvetica";
+labelloc=t; fontsize=20; label="Comunicação - UC02 Realizar empréstimo";
+node [shape=box, fontname="Helvetica", fontsize=13, style="filled", fillcolor="#FEFECE", color="#A80036", margin="0.18,0.1"];
+edge [fontname="Helvetica", fontsize=11, color="#A80036", arrowsize=0.8];
+ator [label=<«actor»<BR/>Bibliotecário> shape=box, style="rounded,filled", fillcolor="#FFFFFF"];
+main [label=<<U>:Main</U>> ];
+bib [label=<<U>:Biblioteca</U>> ];
+ex [label=<<U>exemplar:Exemplar</U>> ];
+reg [label=<<U>RegrasBiblioteca</U>> ];
+emp [label=<<U>e:Emprestimo</U>> ];
+mem [label=<<U>membro:Membro</U>> ];
+ator -> main [label=<1: informa matrícula e patrimônio>];
+main -> bib [label=<2: registrarEmprestimo(matricula, patrimonio, hoje)>];
+bib -> bib [label=<2.1: buscarMembro(matricula)<BR/>2.2: buscarExemplar(patrimonio)<BR/>2.4: contarEmprestimosAtivos(membro)<BR/>2.8: removerReservaDoMembro(livro, membro)>];
+bib -> ex [label=<2.3: estaDisponivel()>];
+bib -> reg [label=<2.5: limiteAtingido(ativos)>];
+bib -> emp [label=<2.6: «create» Emprestimo(exemplar, membro, hoje)>];
+emp -> mem [label=<2.6.1: getPrazoEmprestimoDias()>];
+emp -> reg [label=<2.6.2: calcularDataPrevista(hoje, 14)>];
+bib -> ex [label=<2.7: marcarEmprestado()>];
+main -> ator [label=<3: exibe data limite de devolução>];
+nota [shape=note, fillcolor="#FFFFAA", fontsize=11, label=<Falhas (lançam exceção para :Main):<BR ALIGN="LEFT"/>2.1 MembroNaoEncontradoException<BR ALIGN="LEFT"/>2.2 ExemplarNaoEncontradoException<BR ALIGN="LEFT"/>2.3 ExemplarIndisponivelException<BR ALIGN="LEFT"/>2.5 LimiteEmprestimosException (RN03)<BR ALIGN="LEFT"/>>];
+nota -> bib [style=dashed, arrowhead=none];
+}

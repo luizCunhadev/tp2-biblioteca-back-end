@@ -1,0 +1,21 @@
+digraph G {
+rankdir=TB; nodesep=1.1; ranksep=1.1; pad=0.4; fontname="Helvetica";
+labelloc=t; fontsize=20; label="Comunicação - UC04 Reservar livro";
+node [shape=box, fontname="Helvetica", fontsize=13, style="filled", fillcolor="#FEFECE", color="#A80036", margin="0.18,0.1"];
+edge [fontname="Helvetica", fontsize=11, color="#A80036", arrowsize=0.8];
+ator [label=<«actor»<BR/>Membro> shape=box, style="rounded,filled", fillcolor="#FFFFFF"];
+main [label=<<U>:Main</U>> ];
+bib [label=<<U>:Biblioteca</U>> ];
+liv [label=<<U>livro:Livro</U>> ];
+res [label=<<U>r:Reserva</U>> ];
+fila [label=<<U>fila:Queue&lt;Reserva&gt;</U>> ];
+ator -> main [label=<1: informa matrícula e ISBN>];
+main -> bib [label=<2: reservarLivro(matricula, isbn, hoje)>];
+bib -> bib [label=<2.1: buscarMembro(matricula)<BR/>2.2: buscarLivro(isbn)<BR/>2.5: possuiReserva(livro, membro)>];
+bib -> liv [label=<2.3: getTotalExemplares()<BR/>2.4: temExemplarDisponivel()>];
+bib -> res [label=<2.6: «create» Reserva(livro, membro, hoje)>];
+bib -> fila [label=<2.7: add(reserva)>];
+main -> ator [label=<3: confirma reserva e posição na fila>];
+nota [shape=note, fillcolor="#FFFFAA", fontsize=11, label=<Falhas (lançam exceção para :Main):<BR ALIGN="LEFT"/>2.1 MembroNaoEncontradoException<BR ALIGN="LEFT"/>2.2 LivroNaoEncontradoException<BR ALIGN="LEFT"/>2.3 ReservaNaoPermitidaException (sem exemplares)<BR ALIGN="LEFT"/>2.4 ReservaNaoPermitidaException (RN04)<BR ALIGN="LEFT"/>2.5 ReservaDuplicadaException (S3)<BR ALIGN="LEFT"/>>];
+nota -> bib [style=dashed, arrowhead=none];
+}

@@ -1,0 +1,135 @@
+@startuml diagrama_classes
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam ranksep 40
+skinparam nodesep 35
+hide empty members
+
+package "biblioteca.dominio" {
+  abstract class Membro {
+    - nome : String
+    - matricula : String
+    + {abstract} getTipo() : String
+    + getPrazoEmprestimoDias() : int
+    + getNome() : String
+    + getMatricula() : String
+  }
+  class Aluno {
+    + getTipo() : String
+  }
+  class Professor {
+    + getTipo() : String
+  }
+  class Funcionario {
+    + getTipo() : String
+  }
+
+  class Livro {
+    - titulo : String
+    - autor : String
+    - isbn : String
+    + criarExemplar(patrimonio, estado) : Exemplar
+    + contarDisponiveis() : int
+    + temExemplarDisponivel() : boolean
+    + correspondeA(termo) : boolean
+    + getTotalExemplares() : int
+  }
+  class Exemplar {
+    - codigoPatrimonio : String
+    - estado : EstadoConservacao
+    - disponivel : boolean
+    + estaDisponivel() : boolean
+    + marcarEmprestado() : void
+    + marcarDisponivel() : void
+  }
+  enum EstadoConservacao {
+    NOVO
+    BOM
+    REGULAR
+    DANIFICADO
+  }
+  class Emprestimo {
+    - dataRetirada : LocalDate
+    - dataPrevistaDevolucao : LocalDate
+    - dataDevolucao : LocalDate
+    - multa : BigDecimal
+    + estaAtivo() : boolean
+    + diasDeAtraso(data) : long
+    + encerrar(data, multa) : void
+  }
+  class Reserva {
+    - dataReserva : LocalDate
+  }
+  class RegrasBiblioteca <<utility>> {
+    + {static} PRAZO_PADRAO_DIAS : int = 14
+    + {static} LIMITE_EMPRESTIMOS_ATIVOS : int = 3
+    + {static} MULTA_POR_DIA : BigDecimal
+    + {static} calcularDataPrevista(retirada, prazo) : LocalDate
+    + {static} limiteAtingido(ativos) : boolean
+    + {static} calcularDiasDeAtraso(prevista, data) : long
+    + {static} calcularMulta(dias) : BigDecimal
+  }
+}
+
+package "biblioteca.servico" {
+  class Biblioteca {
+    - livros : Map<String, Livro>
+    - membros : Map<String, Membro>
+    - exemplares : Map<String, Exemplar>
+    - emprestimos : List<Emprestimo>
+    - reservas : Map<String, Queue<Reserva>>
+    + cadastrarLivro(livro) : void
+    + cadastrarExemplar(isbn, patrimonio, estado) : Exemplar
+    + cadastrarMembro(membro) : void
+    + consultarAcervo(termo) : List<Livro>
+    + registrarEmprestimo(matricula, patrimonio, data) : Emprestimo
+    + registrarDevolucao(patrimonio, data) : ResultadoDevolucao
+    + reservarLivro(matricula, isbn, data) : Reserva
+    + listarEmprestimosAtivos() : List<Emprestimo>
+  }
+  class ResultadoDevolucao <<record>> {
+    + diasDeAtraso : long
+    + multa : BigDecimal
+    + teveAtraso() : boolean
+  }
+}
+
+class BibliotecaException <<checked>> {
+}
+note right of BibliotecaException
+  10 subclasses
+  (ver Figura 2)
+end note
+
+class Main <<console>> {
+  + {static} main(args) : void
+}
+
+Membro <|-- Aluno
+Membro <|-- Professor
+Membro <|-- Funcionario
+
+Livro "1" *-- "0..*" Exemplar : compõe >
+Exemplar ..> EstadoConservacao
+
+Emprestimo "*" --> "1" Exemplar
+Emprestimo "*" --> "1" Membro
+Reserva "*" --> "1" Livro
+Reserva "*" --> "1" Membro
+
+Biblioteca o-- "*" Livro
+Biblioteca o-- "*" Membro
+Biblioteca o-- "*" Emprestimo
+Biblioteca o-- "*" Reserva : fila FIFO por livro
+Biblioteca ..> ResultadoDevolucao : <<create>>
+Biblioteca ..> RegrasBiblioteca : usa
+Emprestimo ..> RegrasBiblioteca : usa
+Membro ..> RegrasBiblioteca : usa
+ResultadoDevolucao --> Emprestimo
+ResultadoDevolucao --> Reserva : proximaReserva
+
+Main ..> Biblioteca : usa
+
+Biblioteca ..> BibliotecaException : <<throws>>
+@enduml

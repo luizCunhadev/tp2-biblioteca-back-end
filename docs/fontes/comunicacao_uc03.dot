@@ -1,0 +1,25 @@
+digraph G {
+rankdir=TB; nodesep=1.1; ranksep=1.1; pad=0.4; fontname="Helvetica";
+labelloc=t; fontsize=20; label="Comunicação - UC03 Registrar devolução e multa";
+node [shape=box, fontname="Helvetica", fontsize=13, style="filled", fillcolor="#FEFECE", color="#A80036", margin="0.18,0.1"];
+edge [fontname="Helvetica", fontsize=11, color="#A80036", arrowsize=0.8];
+ator [label=<«actor»<BR/>Bibliotecário> shape=box, style="rounded,filled", fillcolor="#FFFFFF"];
+main [label=<<U>:Main</U>> ];
+bib [label=<<U>:Biblioteca</U>> ];
+emp [label=<<U>e:Emprestimo</U>> ];
+reg [label=<<U>RegrasBiblioteca</U>> ];
+ex [label=<<U>exemplar:Exemplar</U>> ];
+res [label=<<U>:ResultadoDevolucao</U>> ];
+ator -> main [label=<1: informa patrimônio e data>];
+main -> bib [label=<2: registrarDevolucao(patrimonio, data)>];
+bib -> bib [label=<2.1: localizarEmprestimoAtivo(patrimonio)<BR/>2.6: proximaReserva(livro)>];
+bib -> emp [label=<2.2: diasDeAtraso(data)>];
+emp -> reg [label=<2.2.1: calcularDiasDeAtraso(prevista, data)>];
+bib -> reg [label=<2.3: calcularMulta(dias)>];
+bib -> emp [label=<2.4: encerrar(data, multa)>];
+bib -> ex [label=<2.5: marcarDisponivel()>];
+bib -> res [label=<2.7: «create» ResultadoDevolucao(e, dias, multa, proxima)>];
+main -> ator [label=<3: exibe atraso e multa, ou "sem multa">];
+nota [shape=note, fillcolor="#FFFFAA", fontsize=11, label=<Falhas (lançam exceção para :Main):<BR ALIGN="LEFT"/>2.1 EmprestimoNaoEncontradoException<BR ALIGN="LEFT"/>2.1 DadosInvalidosException (data &lt; retirada)<BR ALIGN="LEFT"/>>];
+nota -> bib [style=dashed, arrowhead=none];
+}

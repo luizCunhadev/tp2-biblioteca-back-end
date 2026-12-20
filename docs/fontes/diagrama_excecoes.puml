@@ -1,0 +1,19 @@
+@startuml diagrama_excecoes
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+hide empty members
+left to right direction
+class Exception <<java.lang>>
+class BibliotecaException <<checked>>
+Exception <|-- BibliotecaException
+BibliotecaException <|-- MembroNaoEncontradoException
+BibliotecaException <|-- ExemplarNaoEncontradoException
+BibliotecaException <|-- LivroNaoEncontradoException
+BibliotecaException <|-- LimiteEmprestimosException
+BibliotecaException <|-- ExemplarIndisponivelException
+BibliotecaException <|-- EmprestimoNaoEncontradoException
+BibliotecaException <|-- ReservaNaoPermitidaException
+BibliotecaException <|-- ReservaDuplicadaException
+BibliotecaException <|-- CadastroDuplicadoException
+BibliotecaException <|-- DadosInvalidosException
+@enduml

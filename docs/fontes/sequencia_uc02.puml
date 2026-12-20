@@ -1,0 +1,44 @@
+@startuml sequencia_uc02
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam sequenceMessageAlign center
+title Sequência - UC02 Realizar empréstimo
+actor Bibliotecário as B
+participant ":Main" as M
+participant ":Biblioteca" as Bib
+participant "membro:Membro" as Mem
+participant "exemplar:Exemplar" as Ex
+participant "RegrasBiblioteca" as R
+participant "e:Emprestimo" as E
+
+B -> M : informa matrícula e patrimônio
+M -> Bib : registrarEmprestimo(matricula, patrimonio, hoje)
+Bib -> Bib : buscarMembro(matricula)
+alt matrícula inexistente
+  Bib --> M : «throws» MembroNaoEncontradoException
+end
+Bib -> Bib : buscarExemplar(patrimonio)
+alt patrimônio inexistente
+  Bib --> M : «throws» ExemplarNaoEncontradoException
+end
+Bib -> Ex : estaDisponivel()
+Ex --> Bib : disponivel
+alt exemplar já emprestado
+  Bib --> M : «throws» ExemplarIndisponivelException
+end
+Bib -> Bib : contarEmprestimosAtivos(membro)
+Bib -> R : limiteAtingido(ativos)
+R --> Bib : boolean
+alt limite de 3 atingido (RN03)
+  Bib --> M : «throws» LimiteEmprestimosException
+end
+Bib -> E ** : «create» Emprestimo(exemplar, membro, hoje)
+E -> Mem : getPrazoEmprestimoDias()
+Mem --> E : 14
+E -> R : calcularDataPrevista(hoje, 14)
+R --> E : dataPrevista
+Bib -> Ex : marcarEmprestado()
+Bib -> Bib : removerReservaDoMembro(livro, membro)
+Bib --> M : emprestimo
+M --> B : exibe data limite de devolução
+@enduml
